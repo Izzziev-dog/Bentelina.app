@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BENTELINA - Интернет-магазин парфюмерии</title>
+    <meta name="description" content="Элитная парфюмерия от ведущих мировых брендов. Откройте для себя мир изысканных ароматов.">
+    
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-perfume" aria-hidden="true"></i>
+                    <h1>BENTELINA</h1>
+                </div>
+                <button class="cart-btn" id="cartButton" aria-label="Корзина покупок">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    Корзина
+                    <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Главный баннер">
+        <div class="container">
+            <h2>Элитная парфюмерия</h2>
+            <p>Откройте для себя мир изысканных ароматов от ведущих мировых брендов</p>
+            <button class="hero-btn">
+                Смотреть коллекцию
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" aria-label="Коллекция товаров">
+        <div class="container">
+            <h2 class="section-title">Наша коллекция</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal" aria-hidden="true" aria-labelledby="cartModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="cartModalTitle">Корзина</h3>
+                <button class="close-modal" id="closeCartModal" aria-label="Закрыть корзину">&times;</button>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <!-- Cart items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal" aria-hidden="true" aria-labelledby="checkoutModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="checkoutModalTitle">Оформление заказа</h3>
+                <button class="close-modal" id="closeCheckoutModal" aria-label="Закрыть оформление заказа">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label class="form-label" for="phone">
+                            <i class="fas fa-phone" aria-hidden="true"></i> Номер телефона
+                        </label>
+                        <input type="tel" class="form-input" id="phone" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-truck" aria-hidden="true"></i> Способ доставки
+                        </label>
+                        <div class="delivery-options">
+                            <div class="delivery-option" data-method="pickup" role="button" tabindex="0">
+                                <i class="fas fa-store" aria-hidden="true"></i>
+                                <div>Самовывоз</div>
+                            </div>
+                            <div class="delivery-option" data-method="postal" role="button" tabindex="0">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <div>Почта России</div>
+                            </div>
+                            <div class="delivery-option" data-method="cdek" role="button" tabindex="0">
+                                <i class="fas fa-shipping-fast" aria-hidden="true"></i>
+                                <div>СДЭК</div>
+                            </div>
+                            <div class="delivery-option" data-method="ozon" role="button" tabindex="0">
+                                <i class="fas fa-box" aria-hidden="true"></i>
+                                <div>Ozon</div>
+                            </div>
+                            <div class="delivery-option" data-method="dpd" role="button" tabindex="0">
+                                <i class="fas fa-truck-moving" aria-hidden="true"></i>
+                                <div>DPD</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="deliveryMethod" value="pickup">
+                    </div>
+
+                    <div class="form-group" id="pickupTimeGroup">
+                        <label class="form-label" for="pickupTime">
+                            <i class="fas fa-clock" aria-hidden="true"></i> Время самовывоза
+                        </label>
+                        <input type="time" class="form-input" id="pickupTime">
+                    </div>
+
+                    <div class="form-group hidden" id="addressGroup">
+                        <label class="form-label" for="address">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Адрес доставки
+                        </label>
+                        <textarea class="form-textarea" id="address" rows="3" placeholder="Введите полный адрес доставки"></textarea>
+                    </div>
+
+                    <div class="form-group hidden" id="shippingCompanyGroup">
+                        <label class="form-label" for="shippingCompany">
+                            Транспортная компания
+                        </label>
+                        <input type="text" class="form-input" id="shippingCompany" placeholder="Укажите транспортную компанию">
+                    </div>
+
+                    <div class="cart-total">
+                        <span>Итого:</span>
+                        <span class="total-amount" id="checkoutTotal">0 ₽</span>
+                    </div>
+
+                    <button type="submit" class="checkout-btn">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Отправить заказ в WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BENTELINA</h3>
+                    <p>Ваш надежный партнер в мире элитной парфюмерии. Мы предлагаем только оригинальные продукты высочайшего качества.</p>
+                </div>
+                <div class="footer-section contact-info">
+                    <h3>Контакты</h3>
+                    <div>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <span>Москва, ул. Тверская, 15</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <span>+7 (495) 123-45-67</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <span>info@bentelina.ru</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <p>Пн-Пт: 10:00 - 20:00</p>
+                    <p>Сб-Вс: 11:00 - 19:00</p>
+                    <p>Перерыв: 14:00 - 15:00</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 BENTELINA. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение скриптов -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
